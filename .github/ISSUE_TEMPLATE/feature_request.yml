@@ -1,0 +1,16 @@
+name: Feature Request
+description: Propose a new validation rule, serialization option, or CLI feature.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the requested feature and why it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: compat
+    attributes:
+      label: Compatibility Notes
+      description: Does this stay compatible with Lua 5.1 through 5.4 and LuaJIT?

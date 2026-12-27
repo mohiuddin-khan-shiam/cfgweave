@@ -1,0 +1,10 @@
+# LuaRocks and editor artifacts
+*.rock
+*.rockspec~
+lua_modules/
+.luarocks/
+luac.out
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

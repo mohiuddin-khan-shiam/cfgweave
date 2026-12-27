@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: "5.4.6"
+      - uses: leafo/gh-actions-luarocks@v4
+      - name: Install luacheck
+        run: luarocks install luacheck
+      - name: Lint with luacheck
+        run: luacheck src spec bin/cfgweave examples
+      - name: Run standalone test suite
+        run: lua spec/test_cfgweave.lua
+      - name: Smoke-test CLI on examples
+        run: |
+          APP_HOST=10.0.0.5 lua bin/cfgweave validate examples/base.lua examples/prod.lua --schema examples/schema.lua --unknown error
+          APP_HOST=10.0.0.5 lua bin/cfgweave render examples/base.lua examples/prod.lua --schema examples/schema.lua --format json > /dev/null
+
+  compat-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        luaVersion: ["5.1.5", "5.2.4", "5.3.6", "5.4.6", "luajit-2.1.0-beta3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leafo/gh-actions-lua@v10
+        with:
+          luaVersion: ${{ matrix.luaVersion }}
+      - name: Run standalone test suite
+        run: lua spec/test_cfgweave.lua

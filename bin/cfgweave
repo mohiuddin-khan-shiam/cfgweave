@@ -1,0 +1,14 @@
+#!/usr/bin/env lua
+
+-- Allow running directly from a source checkout without luarocks install.
+local script_path = (arg and arg[0]) or ""
+local script_dir = string.match(script_path, "^(.*)[/\\]")
+if script_dir then
+  local src_dir = script_dir .. "/../src"
+  package.path = src_dir .. "/?.lua;" .. src_dir .. "/?/init.lua;" .. package.path
+else
+  package.path = "src/?.lua;src/?/init.lua;" .. package.path
+end
+
+local cli = require("cfgweave.cli")
+os.exit(cli.run(arg))

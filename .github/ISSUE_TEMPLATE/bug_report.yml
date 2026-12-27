@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a bug in cfgweave loading, merging, interpolation, validation, or serialization.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproducible Example
+      description: Config table, schema, and command or Lua snippet.
+      render: lua
+    validations:
+      required: true
+  - type: input
+    id: lua_version
+    attributes:
+      label: Lua / LuaJIT Version
+      placeholder: e.g. Lua 5.4.6 or LuaJIT 2.1
