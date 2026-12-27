@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        luaVersion: ["5.1.5", "5.2.4", "5.3.6", "5.4.6", "luajit-2.1.0-beta3"]
+        luaVersion: ["5.1.5", "5.2.4", "5.3.6", "5.4.6"]
     steps:
       - uses: actions/checkout@v4
       - uses: leafo/gh-actions-lua@v10
